@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мини-ТЦ Щепкино | Инвестиционное предложение</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #0ea5e9;
+            --accent: #f59e0b;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --success: #10b981;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #f5f7fa;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjYwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48cGF0dGVybiBpZD0iYSIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBwYXR0ZXJuVHJhbnNmb3JtPSJyb3RhdGUoNDUpIj48cGF0aCBkPSJNIDAgMCBMIDAgNDAiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjA1KSIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIi8+PC9wYXR0ZXJuPjwvZGVmcz48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI2EpIi8+PC9zdmc+');
+            opacity: 0.1;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            color: var(--accent);
+        }
+        
+        .header h2 {
+            font-weight: 400;
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* Navigation */
+        .nav {
+            background: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary);
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark);
+            cursor: pointer;
+        }
+        
+        /* Main sections */
+        .section {
+            padding: 5rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--dark);
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            margin-top: 1rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Hero stats */
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+            border-top: 4px solid var(--primary);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+        
+        .highlight-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            margin: 2rem 0;
+            border-left: 5px solid var(--accent);
+        }
+        
+        /* Tables */
+        .table-container {
+            overflow-x: auto;
+            margin: 2rem 0;
+            box-shadow: var(--shadow);
+            border-radius: 10px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+        
+        th {
+            background-color: var(--primary);
+            color: white;
+            font-weight: 600;
+            padding: 1rem;
+            text-align: left;
+        }
+        
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+        
+        tr:hover {
+            background-color: #f1f5f9;
+        }
+        
+        .total-row {
+            font-weight: 700;
+            background-color: #e0f2fe !important;
+        }
+        
+        /* Project details */
+        .project-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .detail-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+        
+        .detail-card h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .detail-card h3 i {
+            color: var(--accent);
+        }
+        
+        .detail-item {
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dashed #e2e8f0;
+            padding-bottom: 0.5rem;
+        }
+        
+        .detail-label {
+            font-weight: 500;
+            color: var(--gray);
+        }
+        
+        .detail-value {
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        /* Financial plan */
+        .plan-toggle {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            gap: 1rem;
+        }
+        
+        .plan-btn {
+            padding: 0.8rem 2rem;
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .plan-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .plan-content {
+            display: none;
+        }
+        
+        .plan-content.active {
+            display: block;
+        }
+        
+        /* Portfolio */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .portfolio-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .portfolio-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .portfolio-img {
+            height: 200px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+        
+        .portfolio-content {
+            padding: 1.5rem;
+        }
+        
+        .portfolio-content h4 {
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+        
+        .portfolio-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+        
+        .footer p {
+            opacity: 0.8;
+            margin-top: 1rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: var(--shadow);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .section {
+                padding: 3rem 0;
+            }
+            
+            .plan-toggle {
+                flex-direction: column;
+            }
+            
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-building"></i>
+                <span>МИНИ-ТЦ ЩЕПКИНО</span>
+            </div>
+            <h2>Инвестиционное предложение по строительству мини-торгового центра с якорным арендатором «Чижик» (X5 Retail Group)</h2>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="container nav-container">
+            <div class="logo-small">Инвест-проект</div>
+            <button class="mobile-menu-btn" id="menuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#summary">О проекте</a></li>
+                <li><a href="#details">Параметры</a></li>
+                <li><a href="#location">Расположение</a></li>
+                <li><a href="#rent">Арендный план</a></li>
+                <li><a href="#financial">Финансы</a></li>
+                <li><a href="#portfolio">Портфолио</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Project Summary -->
+        <section class="section" id="summary">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Инвестиционный проект</h2>
+                    <p>Строительство мини-торгового центра с якорным арендатором в активно развивающемся поселке Щепкин</p>
+                </div>
+                
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <div class="stat-value">88 млн ₽</div>
+                        <div class="stat-label">Общие инвестиции</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">55%</div>
+                        <div class="stat-label">Прирост капитала</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">от 1,3 млн ₽</div>
+                        <div class="stat-label">Арендный поток/мес</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">130 млн ₽</div>
+                        <div class="stat-label">Стоимость после ввода</div>
+                    </div>
+                </div>
+                
+                <div class="highlight-card">
+                    <h3><i class="fas fa-star"></i> Ключевой арендатор</h3>
+                    <p style="font-size: 1.2rem; margin-top: 1rem;">Торговая сеть <strong>«Чижик» (X5 Retail Group)</strong> — один из лидеров российского ритейла — станет якорным арендатором проекта, что гарантирует стабильный арендный поток и привлекательность для других арендаторов.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Project Details -->
+        <section class="section" id="details" style="background-color: #f1f5f9;">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Параметры проекта</h2>
+                    <p>Детальная информация о строительстве и эксплуатации объекта</p>
+                </div>
+                
+                <div class="project-details">
+                    <div class="detail-card">
+                        <h3><i class="fas fa-info-circle"></i> Основные данные</h3>
+                        <div class="detail-item">
+                            <span class="detail-label">Адрес:</span>
+                            <span class="detail-value">Ростовская обл., п. Щепкин, ул. Новая, з/у 2</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Тип проекта:</span>
+                            <span class="detail-value">Строительство</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Срок реализации:</span>
+                            <span class="detail-value">IV квартал 2026 г.</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Парковочных мест:</span>
+                            <span class="detail-value">16</span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-card">
+                        <h3><i class="fas fa-ruler-combined"></i> Площади</h3>
+                        <div class="detail-item">
+                            <span class="detail-label">Земельный участок:</span>
+                            <span class="detail-value">1 888 м²</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Площадь здания:</span>
+                            <span class="detail-value">981 м²</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Количество арендаторов:</span>
+                            <span class="detail-value">10</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Срок реализации:</span>
+                            <span class="detail-value">12 месяцев</span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-card">
+                        <h3><i class="fas fa-calculator"></i> Бюджет проекта</h3>
+                        <div class="detail-item">
+                            <span class="detail-label">Покупка земельного участка:</span>
+                            <span class="detail-value">26 млн ₽</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Строительно-монтажные работы:</span>
+                            <span class="detail-value">57 млн ₽</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Агентское вознаграждение:</span>
+                            <span class="detail-value">5 млн ₽</span>
+                        </div>
+                        <div class="detail-item" style="border-top: 2px solid var(--primary); padding-top: 0.5rem;">
+                            <span class="detail-label" style="font-weight: 700;">Итого:</span>
+                            <span class="detail-value" style="font-weight: 700; color: var(--primary);">88 млн ₽</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Location -->
+        <section class="section" id="location">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Расположение</h2>
+                    <p>Стратегически выгодное местоположение объекта обеспечит высокий трафик и коммерческий успех</p>
+                </div>
+                
+                <div class="highlight-card">
+                    <h3><i class="fas fa-map-marker-alt"></i> Ключевые преимущества местоположения</h3>
+                    <div style="margin-top: 1.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+                        <div>
+                            <h4><i class="fas fa-users" style="color: var(--primary);"></i> Потенциальная аудитория</h4>
+                            <p>Население поселка Щепкин — более 2 000 человек. Объект расположен на единственном въезде/выезде в поселок.</p>
+                        </div>
+                        <div>
+                            <h4><i class="fas fa-road" style="color: var(--primary);"></i> Транспортная доступность</h4>
+                            <p>Хорошая видимость с основной автомагистрали «Северный обход Ростова-на-Дону». Остановки общественного транспорта в шаговой доступности.</p>
+                        </div>
+                        <div>
+                            <h4><i class="fas fa-car" style="color: var(--primary);"></i> Парковка и подъезд</h4>
+                            <p>Удобная организованная парковочная территория на 16 машиномест с возможностью подъезда к объекту с двух сторон.</p>
+                        </div>
+                        <div>
+                            <h4><i class="fas fa-chart-line" style="color: var(--primary);"></i> Район развития</h4>
+                            <p>Активно развивающийся район со смешанной застройкой (жилые дома и коммерческие предприятия).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Rental Plan -->
+        <section class="section" id="rent" style="background-color: #f1f5f9;">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Арендный план</h2>
+                    <p>Прогнозируемые арендные ставки и доходы от аренды помещений</p>
+                </div>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Арендатор</th>
+                                <th>Площадь (м²)</th>
+                                <th>Мин. ставка (₽/м²)</th>
+                                <th>Ср. ставка (₽/м²)</th>
+                                <th>Макс. ставка (₽/м²)</th>
+                                <th>Мин. сумма (₽)</th>
+                                <th>Ср. сумма (₽)</th>
+                                <th>Макс. сумма (₽)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Чижик</td><td>356</td><td>909</td><td>1 000</td><td>1 100</td><td>323 636</td><td>356 000</td><td>391 600</td></tr>
+                            <tr><td>Аптека</td><td>53</td><td>1 300</td><td>2 000</td><td>2 200</td><td>68 900</td><td>106 000</td><td>116 600</td></tr>
+                            <tr><td>Косметика</td><td>42</td><td>1 545</td><td>1 700</td><td>1 870</td><td>64 909</td><td>71 400</td><td>78 540</td></tr>
+                            <tr><td>ПВА</td><td>42</td><td>1 545</td><td>1 700</td><td>1 870</td><td>64 909</td><td>71 400</td><td>78 540</td></tr>
+                            <tr><td>Табак</td><td>48</td><td>1 818</td><td>2 000</td><td>2 200</td><td>87 273</td><td>96 000</td><td>105 600</td></tr>
+                            <tr><td>Выпечка</td><td>40</td><td>1 545</td><td>1 700</td><td>1 870</td><td>61 818</td><td>68 000</td><td>74 800</td></tr>
+                            <tr><td>Пиво</td><td>51</td><td>1 818</td><td>2 000</td><td>2 200</td><td>92 727</td><td>102 000</td><td>112 200</td></tr>
+                            <tr><td>Дет. праздники</td><td>272</td><td>1 091</td><td>1 200</td><td>1 320</td><td>296 727</td><td>326 400</td><td>359 040</td></tr>
+                            <tr><td>Водомат</td><td>1</td><td>4 545</td><td>5 000</td><td>5 500</td><td>4 545</td><td>5 000</td><td>5 500</td></tr>
+                            <tr><td>Кофе аппарат</td><td>1</td><td>4 545</td><td>5 000</td><td>5 500</td><td>4 545</td><td>5 000</td><td>5 500</td></tr>
+                            <tr><td>Вендинг</td><td>1</td><td>4 545</td><td>5 000</td><td>5 500</td><td>4 545</td><td>5 000</td><td>5 500</td></tr>
+                            <tr><td>Дет. игрушки</td><td>1</td><td>4 545</td><td>5 000</td><td>5 500</td><td>4 545</td><td>5 000</td><td>5 500</td></tr>
+                            <tr><td>ИТП</td><td>10</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+                            <tr><td>МОП</td><td>35</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+                            <tr><td>Фрукты овощи</td><td>12</td><td>1 818</td><td>2 000</td><td>2 200</td><td>21 818</td><td>24 000</td><td>26 400</td></tr>
+                            <tr><td>Косметика</td><td>16</td><td>1 818</td><td>2 000</td><td>2 200</td><td>29 091</td><td>32 000</td><td>35 200</td></tr>
+                            <tr class="total-row">
+                                <td><strong>Полезная площадь</strong></td>
+                                <td><strong>981</strong></td>
+                                <td colspan="3" style="text-align: center;"><strong>месяц</strong></td>
+                                <td><strong>1 129 991</strong></td>
+                                <td><strong>1 273 200</strong></td>
+                                <td><strong>1 400 520</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div style="display: flex; justify-content: center; margin-top: 2rem;">
+                    <div class="stat-card" style="max-width: 400px;">
+                        <div class="stat-value">от 1,3 млн ₽</div>
+                        <div class="stat-label">Прогнозируемый ежемесячный арендный доход</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Financial Plan -->
+        <section class="section" id="financial">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Финансовый план</h2>
+                    <p>Прогноз доходности проекта и распределение прибыли</p>
+                </div>
+                
+                <div class="plan-toggle">
+                    <button class="plan-btn active" data-plan="basic">Базовый план</button>
+                    <button class="plan-btn" data-plan="optimistic">Оптимистичный план</button>
+                </div>
+                
+                <div id="basicPlan" class="plan-content active">
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Показатель</th>
+                                    <th>Значение</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Стоимость продажи объекта</td><td>129 866 400,00 ₽</td></tr>
+                                <tr><td>Выручка от продажи без НДС</td><td>123 373 080,00 ₽</td></tr>
+                                <tr><td>Выручка от продажи за минусом УСН (6%)</td><td>115 970 695,20 ₽</td></tr>
+                                <tr><td>Доход от продажи без учета комиссий</td><td>45 970 695,20 ₽</td></tr>
+                                <tr><td>Агентское вознаграждение</td><td>5 000 000,00 ₽</td></tr>
+                                <tr><td>Сумма затрат на риелтора</td><td>5 194 656,00 ₽</td></tr>
+                                <tr><td>Доход от продажи</td><td>35 776 039,20 ₽</td></tr>
+                                <tr><td>Рентабельность без учета комиссии</td><td>51,11%</td></tr>
+                                <tr><td>Комиссия в %</td><td>40,00%</td></tr>
+                                <tr><td>Комиссия в рублях</td><td>14 310 415,68 ₽</td></tr>
+                                <tr class="total-row"><td><strong>Доход от инвестиций за минусом комиссии</strong></td><td><strong>21 465 623,52 ₽</strong></td></tr>
+                                <tr class="total-row"><td><strong>Рентабельность инвестиций инвестора</strong></td><td><strong>30,67%</strong></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div id="optimisticPlan" class="plan-content">
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Показатель</th>
+                                    <th>Значение</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Стоимость продажи объекта</td><td>140 052 000,00 ₽</td></tr>
+                                <tr><td>Выручка от продажи без НДС</td><td>133 049 400,00 ₽</td></tr>
+                                <tr><td>Выручка от продажи за минусом УСН (6%)</td><td>125 066 436,00 ₽</td></tr>
+                                <tr><td>Доход от продажи без учета комиссий</td><td>55 066 436,00 ₽</td></tr>
+                                <tr><td>Агентское вознаграждение</td><td>5 000 000,00 ₽</td></tr>
+                                <tr><td>Сумма затрат на риелтора</td><td>5 602 080,00 ₽</td></tr>
+                                <tr><td>Доход от продажи</td><td>44 464 356,00 ₽</td></tr>
+                                <tr><td>Рентабельность без учета комиссии</td><td>63,52%</td></tr>
+                                <tr><td>Комиссия в %</td><td>50,00%</td></tr>
+                                <tr><td>Комиссия в рублях</td><td>19 785 742,40 ₽</td></tr>
+                                <tr class="total-row"><td><strong>Доход от инвестиций за минусом комиссии</strong></td><td><strong>24 678 613,60 ₽</strong></td></tr>
+                                <tr class="total-row"><td><strong>Рентабельность инвестиций инвестора</strong></td><td><strong>35,26%</strong></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="highlight-card" style="margin-top: 3rem;">
+                    <h3><i class="fas fa-chart-pie"></i> Распределение прибыли после реализации проекта</h3>
+                    <div style="overflow-x: auto; margin-top: 1.5rem;">
+                        <table style="min-width: 500px;">
+                            <thead>
+                                <tr>
+                                    <th>Доходность проекта</th>
+                                    <th>Доля инвестора</th>
+                                    <th>Доля компании</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>от 0 до 10%</td><td>100,00%</td><td>0,00%</td></tr>
+                                <tr><td>от 10,01 до 20%</td><td>95,00%</td><td>5,00%</td></tr>
+                                <tr><td>от 20,01 до 30%</td><td>90,00%</td><td>10,00%</td></tr>
+                                <tr><td>от 30,01 до 40%</td><td>80,00%</td><td>20,00%</td></tr>
+                                <tr><td>от 40,01 до 50%</td><td>70,00%</td><td>30,00%</td></tr>
+                                <tr><td>от 50,01 до 60%</td><td>60,00%</td><td>40,00%</td></tr>
+                                <tr><td>от 60,01 до 70%</td><td>50,00%</td><td>50,00%</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio -->
+        <section class="section" id="portfolio" style="background-color: #f1f5f9;">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Реализованные проекты</h2>
+                    <p>Опыт реализации аналогичных объектов коммерческой недвижимости</p>
+                </div>
+                
+                <div class="portfolio-grid">
+                    <div class="portfolio-card">
+                        <div class="portfolio-img">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="portfolio-content">
+                            <h4>ТЦ «Батон», г. Новочеркасск</h4>
+                            <p>Крупнейший торгово-офисный развлекательный центр в городе</p>
+                            <div class="portfolio-details">
+                                <div><strong>Площадь:</strong> 23 000 м²</div>
+                                <div><strong>Инвестиции:</strong> 1,3 млрд ₽</div>
+                                <div><strong>Тип:</strong> Строительство</div>
+                                <div><strong>Год:</strong> 2022</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="portfolio-card">
+                        <div class="portfolio-img">
+                            <i class="fas fa-store"></i>
+                        </div>
+                        <div class="portfolio-content">
+                            <h4>Торговый центр, г. Новочеркасск</h4>
+                            <p>ул. Пушкинская, 85</p>
+                            <div class="portfolio-details">
+                                <div><strong>Площадь:</strong> 1 500 м²</div>
+                                <div><strong>Инвестиции:</strong> 24 млн ₽</div>
+                                <div><strong>Арендный доход:</strong> 1,3 млн ₽/мес</div>
+                                <div><strong>Тип:</strong> Строительство</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="portfolio-card">
+                        <div class="portfolio-img">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <div class="portfolio-content">
+                            <h4>Торговый центр, г. Шахты</h4>
+                            <p>пер. Кисловодный, 1</p>
+                            <div class="portfolio-details">
+                                <div><strong>Площадь:</strong> 980 м²</div>
+                                <div><strong>Инвестиции:</strong> 30 млн ₽</div>
+                                <div><strong>Арендный доход:</strong> 350 тыс. ₽/мес</div>
+                                <div><strong>Тип:</strong> Реконструкция</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="logo" style="justify-content: center; margin-bottom: 1rem;">
+                <i class="fas fa-chart-line"></i>
+                <span>МИНИ-ТЦ ЩЕПКИНО</span>
+            </div>
+            <p>Инвестиционное предложение | Декабрь 2025 г.</p>
+            <p>Данные представлены в информационных целях. Все расчеты являются прогнозными.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        menuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+        
+        // Plan toggle functionality
+        const planBtns = document.querySelectorAll('.plan-btn');
+        const planContents = document.querySelectorAll('.plan-content');
+        
+        planBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons and contents
+                planBtns.forEach(b => b.classList.remove('active'));
+                planContents.forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked button
+                btn.classList.add('active');
+                
+                // Show corresponding content
+                const planType = btn.getAttribute('data-plan');
+                document.getElementById(`${planType}Plan`).classList.add('active');
+            });
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    // Close mobile menu if open
+                    navLinks.classList.remove('active');
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Add shadow to navbar on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('.nav');
+            if(window.scrollY > 50) {
+                nav.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.1)';
+            } else {
+                nav.style.boxShadow = 'var(--shadow)';
+            }
+        });
+    </script>
+</body>
+</html>
